@@ -1,0 +1,53 @@
+{
+  "personal": {
+    "name": "Dhruvi Lolariya",
+    "title": "MCA Student / Developer",
+    "subtitle": "AI & ML Enthusiast",
+    "location": "Ahmedabad, India",
+    "tagline": "A collection of ideas, experiments, projects and everything in between.",
+    "volume": "Portfolio — Vol. 01",
+    "year": "2026"
+  },
+  "about": {
+    "greeting": "hello,\ni'm dhruvi.",
+    "statement": "Curious by nature. A developer by choice.",
+    "introduction": "I'm Dhruvi Lolariya, currently pursuing my Master's in Computer Applications at Nirma University. I'm curious about how technology can solve real-world problems, particularly through artificial intelligence, machine learning and software development.\n\nI enjoy building things, experimenting with new technologies and understanding the intersection of technology, creativity and business. Whether it's developing AI-powered applications, working with data or collaborating at hackathons, I'm always looking for something new to learn and create."
+  },
+  "education": [
+    {
+      "period": "2025–2027",
+      "degree": "Master of Computer Applications",
+      "institution": "Nirma University"
+    },
+    {
+      "period": "2022–2025",
+      "degree": "Bachelor's in Information Technology",
+      "institution": ""
+    }
+  ],
+  "skills": {
+    "Programming": ["Python", "Java", "JavaScript", "TypeScript", "C++"],
+    "AI and Data": ["Machine Learning", "NLP", "Generative AI", "Scikit-learn", "LightGBM", "Pandas", "NumPy", "SQL"],
+    "Development": ["React", "Node.js", "FastAPI", "Flask", "REST APIs", "MongoDB", "PostgreSQL"],
+    "Tools and Technologies": ["Git", "GitHub", "Docker", "AWS fundamentals"]
+  },
+  "personalTouch": {
+    "heading": "not just code.",
+    "text": "When I'm not building something or exploring a new technology, you'll probably find me reading, listening to music or discovering something new. I like the idea of being a work in progress — constantly learning, experimenting and figuring things out."
+  },
+  "outro": {
+    "mainText": "to be\ncontinued.",
+    "supportingText": "Still learning. Still building. Still curious.\n\nThis portfolio is a snapshot of where I am today, not the limit of where I want to go.\n\nLet's build something interesting together."
+  },
+  "contact": {
+    "linkedin": "https://www.linkedin.com/in/dhruvilolariya/",
+    "github": "https://github.com/dhruvi159",
+    "email": "",
+    "resume": ""
+  },
+  "footer": {
+    "name": "Dhruvi Lolariya",
+    "tagline": "Designed with intention. Built with curiosity.",
+    "copyright": "© 2026"
+  }
+}

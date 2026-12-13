@@ -1,0 +1,94 @@
+{
+  "projects": [
+    {
+      "id": "newslens-ai",
+      "number": "01",
+      "title": "NewsLens AI",
+      "category": "Artificial Intelligence / NLP / OCR",
+      "description": "A multilingual document-processing system that extracts text from Gujarati and Hindi newspaper clippings and converts it into structured, translated content.",
+      "technologies": ["Python", "OCR", "NLP", "Google Gemini"],
+      "github": "https://github.com/dhruvi159/NewsLens-AI",
+      "image": "/images/projects/newslens-placeholder.jpg",
+      "details": {
+        "problem": "Regional language newspapers contain valuable information that's inaccessible to non-native speakers. Traditional OCR systems struggle with Indic scripts, particularly in newspaper layouts with complex formatting and mixed content.",
+        "approach": "Developed a multi-stage pipeline that first extracts text using specialized OCR models for Indic scripts, then leverages Google Gemini for intelligent translation and structuring. Earlier experimentation included Surya OCR and IndicTrans2 to identify the most accurate solution.",
+        "implementation": "Built a Python-based system that processes newspaper images, identifies text regions, extracts content with high accuracy for Gujarati and Hindi scripts, and outputs structured, translated data ready for analysis or archival."
+      }
+    },
+    {
+      "id": "voxhire",
+      "number": "02",
+      "title": "VoxHire",
+      "category": "Artificial Intelligence / Full-Stack Development",
+      "description": "An AI-powered interview platform designed to simulate technical interviews, support coding assessments and provide automated evaluation.",
+      "technologies": ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Deepgram"],
+      "github": "https://github.com/dhruvi159/Voxhire-Project",
+      "image": "/images/projects/voxhire-placeholder.jpg",
+      "details": {
+        "problem": "Technical interview preparation requires realistic practice environments, but traditional methods lack interactive feedback and scalable assessment. Candidates need a platform that simulates real interview conditions with instant, meaningful evaluation.",
+        "approach": "Created a full-stack application combining voice interaction through Deepgram's speech-to-text API with an intelligent evaluation system. The platform supports both conversational interviews and live coding assessments, providing structured feedback on technical responses.",
+        "implementation": "Built with React and TypeScript on the frontend for responsive UI, Node.js and Express backend handling API logic, MongoDB for storing interview sessions and candidate data, and Deepgram integration for natural voice-based interactions."
+      }
+    },
+    {
+      "id": "skills-mirage",
+      "number": "03",
+      "title": "The Skills Mirage",
+      "category": "Generative AI / Workforce Intelligence",
+      "description": "An intelligent workforce analysis and career guidance system that explores skill demand, AI-related career risks and personalised reskilling recommendations.",
+      "technologies": ["Python", "NLP", "Groq", "Llama 3.3 70B"],
+      "github": "https://github.com/dhruvi159/TheSkillsMirage_Devxlabs",
+      "image": "/images/projects/skills-mirage-placeholder.jpg",
+      "details": {
+        "problem": "Rapid AI advancement is transforming job markets, leaving professionals uncertain about which skills remain valuable and which careers face automation risks. Workers need data-driven insights to make informed decisions about their professional futures.",
+        "approach": "Developed an AI-powered analysis system that evaluates current workforce trends, assesses automation vulnerability across industries, and generates personalized reskilling pathways. Used Llama 3.3 70B through Groq for intelligent conversation and recommendation generation.",
+        "implementation": "Python-based application leveraging NLP techniques to analyze job market data and career trajectories. Integrated Groq's API for fast inference with Llama 3.3 70B, enabling conversational AI that provides nuanced career guidance based on individual profiles and market trends."
+      }
+    },
+    {
+      "id": "f1-predictor",
+      "number": "04",
+      "title": "Formula 1 Race Outcome Predictor",
+      "category": "Machine Learning / Predictive Analytics",
+      "description": "A machine learning project that uses historical Formula 1 race data, qualifying performance, telemetry and weather information to predict podium finishes.",
+      "technologies": ["Python", "LightGBM", "FastF1", "Pandas"],
+      "github": "https://github.com/dhruvi159/f1_predictor",
+      "image": "/images/projects/f1-placeholder.jpg",
+      "details": {
+        "problem": "Formula 1 race outcomes depend on numerous interrelated factors including driver performance, team strategy, track characteristics, and weather conditions. Predicting podium finishes requires sophisticated modeling that captures these complex relationships.",
+        "approach": "Built a gradient boosting model using LightGBM trained on historical race data accessed through the FastF1 API. Engineered features from qualifying results, historical driver/team performance, circuit characteristics, and weather data to capture predictive patterns.",
+        "implementation": "Data pipeline built with Python and Pandas for feature engineering and preprocessing. LightGBM model optimized for multi-class classification to predict top-3 finishers. Used FastF1 library to access official Formula 1 timing and telemetry data for training and validation."
+      }
+    },
+    {
+      "id": "hospital-queue",
+      "number": "05",
+      "title": "Hospital Queue Management System",
+      "category": "Backend Development / Distributed Systems",
+      "description": "A distributed healthcare application designed to manage patient appointments and hospital queues through interconnected software services.",
+      "technologies": ["Python", "Flask", "PostgreSQL", "MongoDB", "gRPC", "Docker", "ActiveMQ"],
+      "github": "https://github.com/dhruvi159/hospital_queue_management_system",
+      "image": "/images/projects/hospital-placeholder.jpg",
+      "details": {
+        "problem": "Healthcare facilities struggle with inefficient patient flow management, leading to long wait times and poor resource utilization. Traditional monolithic systems lack the flexibility and scalability needed for modern healthcare environments.",
+        "approach": "Designed a microservices architecture where independent services handle patient registration, appointment scheduling, queue management, and notifications. Used gRPC for inter-service communication, ActiveMQ for message queuing, and polyglot persistence with both PostgreSQL and MongoDB.",
+        "implementation": "Flask-based microservices containerized with Docker, each responsible for specific domain logic. PostgreSQL stores structured patient and appointment data, MongoDB handles flexible queue state information. gRPC enables efficient service-to-service communication, while ActiveMQ provides reliable asynchronous messaging."
+      }
+    },
+    {
+      "id": "zepto-analysis",
+      "number": "06",
+      "title": "Zepto SQL Data Analysis",
+      "category": "Data Analytics / SQL",
+      "description": "An exploratory analysis of an e-commerce dataset focusing on inventory, discounts, product categorisation and value-for-money insights.",
+      "technologies": ["SQL", "PostgreSQL", "CTEs", "Window Functions"],
+      "github": "https://github.com/dhruvi159/Zepto-SQL-data-analysis",
+      "image": "/images/projects/zepto-placeholder.jpg",
+      "details": {
+        "problem": "E-commerce platforms generate vast amounts of transactional and product data, but extracting actionable insights requires sophisticated querying and analysis. Understanding pricing strategies, inventory patterns, and customer value perception is critical for business optimization.",
+        "approach": "Used advanced SQL techniques including Common Table Expressions (CTEs), window functions, and complex joins to analyze product categories, discount patterns, inventory turnover, and price-to-value relationships. Focused on identifying optimization opportunities and customer behavior patterns.",
+        "implementation": "PostgreSQL database analysis using pure SQL queries. Leveraged CTEs for modular query construction, window functions for ranking and running calculations, and aggregations for category-level insights. Queries designed for performance and reusability in production analytics workflows."
+      }
+    }
+  ]
+}

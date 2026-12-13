@@ -1,0 +1,41 @@
+{
+  "experiences": [
+    {
+      "id": "cybershadez",
+      "title": "Cybershadez",
+      "label": "Technical Presentation / Internet of Things",
+      "description": "Participated in Cybershadez, presenting an IoT-based project focused on applying technology to practical challenges. The experience highlighted the importance of communicating technical concepts clearly, demonstrating working prototypes, and exploring the integration of hardware and software systems.",
+      "images": [
+        "/images/experiences/cybershadez-event.jpg",
+        "/images/experiences/cybershadez-prototype.jpg",
+        "/images/experiences/cybershadez-certificate.jpg"
+      ],
+      "type": "presentation",
+      "achievement": null
+    },
+    {
+      "id": "hackout",
+      "title": "HackOut Hackathon",
+      "label": "Hackathon / Collaboration",
+      "description": "Participated in HackOut, exploring collaborative problem-solving, brainstorming, and building technology within a competitive environment. The hackathon emphasized teamwork, adaptability, creativity, and learning to work under time constraints while developing practical solutions.",
+      "images": [
+        "/images/experiences/hackout-team.jpg",
+        "/images/experiences/hackout-event.jpg"
+      ],
+      "type": "collaboration",
+      "achievement": null
+    },
+    {
+      "id": "brahma-code",
+      "title": "Brahma Code Hackathon",
+      "label": "Hackathon / Achievement",
+      "description": "Secured third position at the Brahma Code Hackathon — an experience that reinforced the importance of teamwork, creative problem-solving and turning ideas into practical solutions. This achievement demonstrated the ability to perform under pressure and deliver functional projects within tight deadlines.",
+      "images": [
+        "/images/experiences/brahma-certificate.jpg",
+        "/images/experiences/brahma-team.jpg"
+      ],
+      "type": "achievement",
+      "achievement": "3rd Place"
+    }
+  ]
+}
