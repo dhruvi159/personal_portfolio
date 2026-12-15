@@ -14,6 +14,27 @@ import './styles/main.css';
 
 const content = contentData as unknown as Content;
 const projects = projectData.projects.filter(project => project.featured);
+
+// Reset the route before choosing a page. Direct links and Back/Forward keep their destination.
+const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+if (navigation?.type === 'reload') {
+  const url = new URL(window.location.href);
+  url.hash = '';
+  url.searchParams.delete('project');
+  const restoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  history.replaceState(history.state, '', url);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+  // Reset again after the browser finishes restoring the previous document.
+  window.addEventListener('pageshow', () => {
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      history.scrollRestoration = restoration;
+    });
+  }, { once: true });
+}
+
 const projectId = new URLSearchParams(window.location.search).get('project');
 const projectIndex = projects.findIndex(project => project.id === projectId);
 
