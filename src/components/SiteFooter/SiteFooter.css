@@ -7,7 +7,7 @@
 }
 
 .site-footer h2 {
-  font: 800 min(16.5vw, 17rem)/0.95 var(--font-display);
+  font: 800 min(15vw, 15.25rem)/0.95 var(--font-display);
   letter-spacing: -0.055em;
   text-transform: lowercase;
   white-space: nowrap;
