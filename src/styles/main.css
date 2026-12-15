@@ -6,8 +6,15 @@
 
 /* Global App Styles */
 .app {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+/* One uninterrupted sheet of graph paper below all section content. */
+.app > .graph-grid {
+  z-index: var(--z-base);
 }
 
 /* Utility Classes */

@@ -70,11 +70,15 @@ export interface Project {
   id: string;
   number: string;
   title: string;
+  folderLabel?: string;
+  workflow?: string[];
+  contributors?: string[];
   category: string;
   description: string;
   technologies: string[];
   github: string;
-  image: string;
+  image?: string;
+  featured?: boolean;
   details: ProjectDetails;
 }
 

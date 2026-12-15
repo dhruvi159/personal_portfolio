@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import GraphGrid from '../GraphGrid';
 import PaperTexture from '../PaperTexture';
 import { heroTextContainer, heroTextLine, annotationFloat } from '../../utils/animations';
 import { Personal } from '../../types';
@@ -8,141 +7,105 @@ import './HeroSection.css';
 
 interface HeroSectionProps {
   content: Personal;
+  stemRef: React.RefObject<HTMLSpanElement>;
 }
 
-const HeroSection: React.FC<HeroSectionProps> = ({ content }) => {
-  const heroLines = ['welcome', 'to my', 'portfolio.'];
-
+const HeroSection: React.FC<HeroSectionProps> = ({ content, stemRef }) => {
   return (
     <section className="hero-section" id="index">
-      <GraphGrid size={20} opacity={0.3} />
       <PaperTexture intensity="subtle" />
-      
+
       <div className="hero-section__content">
-        {/* Main Typography */}
-        <motion.div
-          className="hero-section__heading"
-          variants={heroTextContainer}
-          initial="hidden"
-          animate="visible"
+
+        {/* ── Left sidebar ── */}
+        <motion.aside
+          className="hero-section__sidebar"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.0 }}
         >
-          {heroLines.map((line, index) => (
-            <div key={index} className="hero-section__line-wrapper">
-              <motion.h1
-                className="text-hero text-red"
-                variants={heroTextLine}
-              >
-                {line}
-              </motion.h1>
-            </div>
-          ))}
-        </motion.div>
+          <div className="hero-sidebar__top">
+            <motion.div
+              className="hero-annotation"
+              variants={annotationFloat}
+              initial="initial"
+              animate="animate"
+            >
+              <p className="text-caption text-red">{content.name}</p>
+            </motion.div>
 
-        {/* Decorative Stroke */}
-        <motion.div
-          className="hero-section__stroke"
-          initial={{ scaleY: 0 }}
-          animate={{ scaleY: 1 }}
-          transition={{ duration: 1, delay: 1, ease: [0.16, 1, 0.3, 1] }}
-        />
+            <motion.div
+              className="hero-annotation"
+              variants={annotationFloat}
+              initial="initial"
+              animate="animate"
+              transition={{ delay: 0.4 }}
+            >
+              <p className="text-caption text-red">{content.subtitle}</p>
+            </motion.div>
+          </div>
 
-        {/* Annotations */}
-        <div className="hero-section__annotations">
-          <motion.div
-            className="hero-annotation hero-annotation--top-left"
-            variants={annotationFloat}
-            initial="initial"
-            animate="animate"
+          <div className="hero-sidebar__bottom">
+            <motion.div
+              className="hero-annotation"
+              variants={annotationFloat}
+              initial="initial"
+              animate="animate"
+              transition={{ delay: 0.6 }}
+            >
+              <p className="text-caption text-red">{content.tagline}</p>
+            </motion.div>
+          </div>
+        </motion.aside>
+
+        <div className="hero-section__main">
+          <motion.h1
+            aria-label="welcome to my portfolio."
+            className="hero-section__heading"
+            variants={heroTextContainer}
+            initial="hidden"
+            animate="visible"
           >
-            <p className="text-label">{content.name}</p>
-          </motion.div>
-
-          <motion.div
-            className="hero-annotation hero-annotation--left-title"
-            variants={annotationFloat}
-            initial="initial"
-            animate="animate"
-            transition={{ delay: 0.5 }}
-          >
-            <p className="text-caption">{content.title}</p>
-          </motion.div>
-
-          <motion.div
-            className="hero-annotation hero-annotation--left-subtitle"
-            variants={annotationFloat}
-            initial="initial"
-            animate="animate"
-            transition={{ delay: 0.7 }}
-          >
-            <p className="text-caption">{content.subtitle}</p>
-          </motion.div>
-
-          <motion.div
-            className="hero-annotation hero-annotation--right"
-            variants={annotationFloat}
-            initial="initial"
-            animate="animate"
-            transition={{ delay: 0.9 }}
-          >
-            <p className="text-caption">{content.location}</p>
-          </motion.div>
-
-          <motion.div
-            className="hero-annotation hero-annotation--bottom-left"
-            variants={annotationFloat}
-            initial="initial"
-            animate="animate"
-            transition={{ delay: 1.1 }}
-          >
-            <p className="text-body-small">{content.tagline}</p>
-          </motion.div>
-
-          <motion.div
-            className="hero-annotation hero-annotation--bottom-right"
-            variants={annotationFloat}
-            initial="initial"
-            animate="animate"
-            transition={{ delay: 1.3 }}
-          >
-            <p className="text-caption">{content.volume}</p>
-            <p className="text-caption">© {content.year}</p>
-          </motion.div>
+            <motion.span className="hero-line" variants={heroTextLine} aria-hidden="true">
+              we<span className="hero-letter-l">l</span>come
+            </motion.span>
+            <motion.span className="hero-line hero-line--middle" variants={heroTextLine} aria-hidden="true">
+              <svg className="hero-letter-t" viewBox="0 0 360 500">
+                <path d="M0 0H360V104H240V347Q240 396 285 396H350V500H242Q113 500 113 369V104H0Z" />
+              </svg>o my
+            </motion.span>
+            <motion.span className="hero-line" variants={heroTextLine} aria-hidden="true">
+              <span className="hero-letter-p">
+                <svg viewBox="0 0 530 500">
+                  <path fillRule="evenodd" d="M0 0H124V58Q174 -14 286 -14C431 -14 530 98 530 250S431 514 286 514Q180 514 127 447V500H0ZM127 250C127 342 183 402 266 402S402 342 402 250S349 98 266 98S127 158 127 250Z" />
+                </svg>
+                <span ref={stemRef} className="hero-letter-p__stem" />
+              </span>ortfolio.
+            </motion.span>
+          </motion.h1>
         </div>
 
-        {/* Scroll Indicator */}
+        {/* ── Top-right: location ── */}
         <motion.div
-          className="hero-section__scroll-indicator"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.5 }}
+          className="hero-section__right-annotation"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.1 }}
         >
-          <motion.div
-            className="scroll-arrow"
-            animate={{ y: [0, 8, 0] }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 5V19M12 19L5 12M12 19L19 12"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </motion.div>
-          <span className="text-caption">Scroll</span>
+          <p className="text-caption text-red">{content.location}</p>
         </motion.div>
+
+        {/* ── Bottom-right: volume + year ── */}
+        <motion.div
+          className="hero-section__bottom-right"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.3 }}
+        >
+          <p className="text-caption text-red">{content.volume}</p>
+          <p className="text-caption text-red">© {content.year}</p>
+        </motion.div>
+
       </div>
     </section>
   );

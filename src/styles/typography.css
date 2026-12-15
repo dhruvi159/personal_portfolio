@@ -18,9 +18,10 @@ body {
   font-family: var(--font-display);
   font-size: var(--text-hero);
   font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -0.04em;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
   text-transform: lowercase;
+  /* HeroSection overrides font-size with its own vw value — this is the fallback */
 }
 
 .text-display-1 {

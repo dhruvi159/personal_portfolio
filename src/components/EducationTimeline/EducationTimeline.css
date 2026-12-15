@@ -1,0 +1,80 @@
+/* ═══════════════════════════════════════════════
+   EDUCATION TIMELINE
+   Clean editorial list — monospace dates, red accents
+═══════════════════════════════════════════════ */
+
+.edu-timeline {
+  margin-bottom: clamp(2rem, 5vh, 4rem);
+}
+
+.edu-timeline__heading {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary-red);
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+/* ── List ── */
+.edu-timeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Single entry ── */
+.edu-timeline__entry {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1.5rem;
+  padding-block: clamp(1.25rem, 2.5vh, 1.75rem);
+  border-top: 1px solid var(--graph-grey);
+  align-items: start;
+}
+
+.edu-timeline__entry:last-child {
+  border-bottom: 1px solid var(--graph-grey);
+}
+
+/* Period */
+.edu-timeline__period {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
+  letter-spacing: 0.08em;
+  color: var(--primary-red);
+  padding-top: 0.1em;
+  white-space: nowrap;
+}
+
+/* Right side: degree + institution */
+.edu-timeline__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.edu-timeline__degree {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--near-black);
+  line-height: 1.2;
+}
+
+.edu-timeline__institution {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-red);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .edu-timeline__entry {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}

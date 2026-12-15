@@ -1,0 +1,306 @@
+@font-face {
+  font-family: 'Quicksand';
+  src: url('../../assets/fonts/Quicksand-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.folder-section {
+  position: relative;
+  margin-top: -1px;
+  padding: clamp(2.75rem, 8svh, 6rem) 5vw clamp(2rem, 6svh, 5rem);
+  overflow-anchor: none;
+  background-color: #fff;
+}
+
+/* Folder tabs and cover share one colour so the selected tab joins the panel. */
+.about-tabs {
+  /* Scope the shared timeline and skill styles to this folder. */
+  --font-body: 'Quicksand', sans-serif;
+  --font-mono: var(--font-body);
+  --font-display: var(--font-body);
+  font-family: var(--font-body);
+  font-weight: 500;
+  width: min(100%, 84rem);
+  margin-inline: auto;
+  --tab-about-bg: #980709;
+  --tab-edu-bg: #171717;
+  --tab-exp-bg: #2B5A6E;
+  --shoulder: 1.1rem;
+  position: relative;
+  z-index: var(--z-base);
+  filter: drop-shadow(0 2px 0 rgb(56 25 25 / 15%))
+          drop-shadow(0 14px 16px rgb(56 25 25 / 13%));
+}
+
+.about-tabs__tab-row {
+  display: flex;
+  align-items: end;
+  padding-right: var(--shoulder);
+}
+
+.about-tabs__tab {
+  position: relative;
+  background: var(--tab-color);
+  border-radius: 0.85rem 0.65rem 0 0;
+  padding: 1rem clamp(1.5rem, 2.25vw, 2.5rem);
+  color: var(--paper-white);
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.15vw, 1.0625rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  top: 0.4rem;
+  transition: top 0.2s ease, filter 0.2s ease;
+}
+
+/* A rounded slope between the raised label and the folder edge. */
+.about-tabs__tab::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: calc(2 * var(--shoulder));
+  background: inherit;
+  border-radius: 0 0.7rem 0 0;
+  transform: skewX(23deg);
+  transform-origin: top;
+}
+
+.about-tabs__tab--about,
+.about-tabs__panel--about {
+  --tab-color: var(--tab-about-bg);
+}
+
+.about-tabs__tab--education,
+.about-tabs__panel--education {
+  --tab-color: var(--tab-edu-bg);
+}
+
+.about-tabs__tab--expertise,
+.about-tabs__panel--expertise {
+  --tab-color: var(--tab-exp-bg);
+}
+
+.about-tabs__tab--about { z-index: 3; }
+.about-tabs__tab--education { z-index: 2; }
+.about-tabs__tab--expertise { z-index: 1; }
+
+.about-tabs__tab:not(.about-tabs__tab--active) {
+  filter: brightness(0.85);
+}
+
+.about-tabs__tab:not(.about-tabs__tab--active):hover {
+  top: 0.2rem;
+  filter: brightness(1);
+}
+
+.about-tabs__tab--active {
+  top: 1px;
+  z-index: 5;
+}
+
+.about-tabs__tab::after {
+  content: '→';
+  margin-left: 0.5em;
+  visibility: hidden;
+}
+
+.about-tabs__tab--active::after {
+  visibility: visible;
+}
+
+.about-tabs__tab:focus-visible {
+  outline: 2px solid var(--paper-white);
+  outline-offset: -5px;
+}
+
+.about-tabs__panel {
+  position: relative;
+  z-index: 4;
+  background-color: var(--tab-color);
+  border-radius: 0 1.25rem 1.25rem 1.25rem;
+  padding: clamp(1.4rem, 3.7vw, 4rem);
+}
+
+.tab-about {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: center;
+}
+
+/* Portrait */
+.tab-about__portrait {
+  position: relative;
+}
+
+.tab-about__img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+.tab-about__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.15);
+  mix-blend-mode: luminosity;
+}
+
+.tab-about__img-frame {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(244,243,238,0.4);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tab-about__name {
+  color: var(--paper-white);
+  font-size: clamp(2rem, 4.6vw, 4.75rem);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.tab-about__portrait-caption {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1vw, 1rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244,243,238,0.85);
+  margin-top: 1.25rem;
+}
+
+/* Bio text — off-white on red */
+.tab-about__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tab-about__para {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.38vw, 1.375rem);
+  line-height: 1.65;
+  color: rgba(244,243,238,0.92);
+  margin: 0;
+}
+
+/* ══════════════════════════════
+   TAB 2 — Education  (near-black panel)
+   Off-white text on dark background
+══════════════════════════════ */
+.tab-education .edu-timeline {
+  margin-bottom: 0;
+}
+
+/* Override EducationTimeline colours for dark panel */
+.tab-education .edu-timeline__heading {
+  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  color: rgba(244,243,238,0.8);
+  font-weight: 700;
+}
+
+.tab-education .edu-timeline__entry {
+  padding-block: clamp(1.35rem, 2.3vw, 2.5rem);
+  border-top-color: rgba(244,243,238,0.12);
+}
+
+@media (min-width: 601px) {
+  .tab-education .edu-timeline__entry {
+    grid-template-columns: 23% 1fr;
+  }
+}
+
+.tab-education .edu-timeline__entry:last-child {
+  border-bottom-color: rgba(244,243,238,0.12);
+}
+
+.tab-education .edu-timeline__period {
+  font-size: clamp(0.85rem, 1.25vw, 1.25rem);
+  color: #ff9690;
+  font-weight: 600;
+}
+
+.tab-education .edu-timeline__degree {
+  font-size: clamp(1.25rem, 2.25vw, 2.375rem);
+  color: rgba(244,243,238,0.92);
+}
+
+.tab-education .edu-timeline__institution {
+  font-size: clamp(0.8125rem, 1.1vw, 1.125rem);
+  color: rgba(244,243,238,0.75);
+}
+
+/* ══════════════════════════════
+   TAB 3 — Expertise  (teal panel)
+   Off-white text, red category headings
+══════════════════════════════ */
+.tab-expertise .skills-grid__category-name {
+  font-size: clamp(0.8125rem, 1.1vw, 1.125rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--paper-white);
+  border-bottom-color: rgba(244,243,238,0.4);
+}
+
+.tab-expertise .skills-grid__item {
+  font-size: clamp(1rem, 1.3vw, 1.3125rem);
+  letter-spacing: normal;
+  color: rgba(244,243,238,0.88);
+}
+
+.tab-expertise .skills-grid__item::before {
+  color: var(--paper-white);
+}
+
+@media (max-width: 640px) {
+  .tab-about {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .tab-about__portrait {
+    border-bottom: 1px solid rgb(255 255 255 / 25%);
+    padding-bottom: 1rem;
+  }
+
+  .tab-about__portrait-caption {
+    margin-top: 0.5rem;
+  }
+
+  .tab-about__img-wrap {
+    max-width: 10rem;
+  }
+
+  .about-tabs__tab {
+    flex: 1;
+    font-size: clamp(0.625rem, 2.5vw, 0.75rem);
+    padding: 0.75rem 0.25rem 0.75rem 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .about-tabs__tab::before {
+    transform: skewX(15deg);
+  }
+}
+
+@media (max-width: 400px) {
+  .about-tabs__tab {
+    font-size: 0.57rem;
+    letter-spacing: 0.02em;
+  }
+
+  .about-tabs__tab::after {
+    display: none;
+  }
+}

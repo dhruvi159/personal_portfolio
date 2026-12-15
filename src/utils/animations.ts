@@ -143,11 +143,11 @@ export const heroTextContainer: Variants = {
 
 export const heroTextLine: Variants = {
   hidden: {
-    clipPath: 'inset(0 0 100% 0)',
-    y: 100,
+    opacity: 0,
+    y: 36,
   },
   visible: {
-    clipPath: 'inset(0 0 0 0)',
+    opacity: 1,
     y: 0,
     transition: {
       duration: 0.8,

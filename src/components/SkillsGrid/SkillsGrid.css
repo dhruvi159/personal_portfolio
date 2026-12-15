@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════
+   SKILLS GRID
+   4-column categorised skill list.
+   No heading, no marquee — purely the grid.
+═══════════════════════════════════════════════ */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem 2.5rem;
+}
+
+/* ── Category block ── */
+.skills-grid__category-name {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary-red);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--primary-red);
+}
+
+.skills-grid__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.skills-grid__item {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.05vw, 0.82rem);
+  letter-spacing: 0.03em;
+  color: var(--near-black);
+  line-height: 1.5;
+  position: relative;
+  padding-left: 1.1em;
+}
+
+/* Red dash bullet */
+.skills-grid__item::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--primary-red);
+  font-size: 0.72em;
+  top: 0.1em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
